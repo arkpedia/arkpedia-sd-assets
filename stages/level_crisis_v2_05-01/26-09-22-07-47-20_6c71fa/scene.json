@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "stage": "CCB#5-1",
+  "level": "level_crisis_v2_05-01",
+  "geometryHash": "a8e602a086dc2f8b07d768543ff7de8e90fa4e853a265688bf59bae5b3b583e3",
+  "source": {
+    "provider": "official-cn-android",
+    "version": "26-09-22-07-47-20_6c71fa",
+    "baseUrl": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-09-22-07-47-20_6c71fa",
+    "bundles": [
+      {
+        "bundle": "scenes/obt/crisis/v2/level_crisis_v2_05-01/level_crisis_v2_05-01.ab",
+        "md5": "b5a776975e427f1d47c7ec4be6b45a78",
+        "bytes": 2294444,
+        "sha256": "38106cab2bf71e6974709ee4b2dc504b5e80bc906e6c0e94cd45c67184e18a0d"
+      },
+      {
+        "bundle": "arts/maps/map_skymirror/res.ab",
+        "md5": "a5ff8ed9cc272ecdeb266d518e5d0c2c",
+        "bytes": 1893846,
+        "sha256": "86fff2e7be8437bc0e7ecbe89c3f59ebd68109b4c39baaf992b2ba47629a3c92"
+      },
+      {
+        "bundle": "arts/maps/map_skymirror/bkg_mesh.ab",
+        "md5": "a24f96d7ae18b381c1a32661ed743189",
+        "bytes": 9925,
+        "sha256": "4ec7f629dd9b270091ccf7b9f08f49805041e8f72b97c63080a6c25735a1c1d1"
+      },
+      {
+        "bundle": "scenes/obt/crisis/v2/level_crisis_v2_05-01/level_crisis_v2_05-01/lightingdata.ab",
+        "md5": "d57dd71d3cc6090dea558f7b17210a71",
+        "bytes": 745101,
+        "sha256": "83550956385a1bf10129d76b9cd5b57cf5055e0c69201af0c172f548db2adf21"
+      }
+    ]
+  },
+  "coordinates": "column,row,height",
+  "tileHeights": [
+    [
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+    ],
+    [
+      0.4,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.4,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.4
+    ],
+    [
+      0.4,
+      0.0,
+      0.0,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.0,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ],
+    [
+      0.4,
+      0.0,
+      0.0,
+      0.4,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.4,
+      0.0,
+      0.4
+    ],
+    [
+      0.4,
+      0.0,
+      0.4,
+      0.4,
+      0.0,
+      0.0,
+      0.4,
+      0.4,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ],
+    [
+      0.4,
+      0.0,
+      0.4,
+      0.4,
+      0.0,
+      0.4,
+      0.4,
+      0.0,
+      0.0,
+      0.4,
+      0.4,
+      0.4
+    ],
+    [
+      0.4,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.0,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+    ]
+  ],
+  "staticSubmeshes": 341,
+  "unbatchedRenderers": 1,
+  "materials": {
+    "MT_SkyMirror_common": {
+      "map": "TX_SkyMirror_common_D",
+      "emissiveMap": "TX_SkyMirror_common_E"
+    },
+    "MT_SkyMirror": {
+      "map": "TX_SkyMirror_D",
+      "emissiveMap": "TX_SkyMirror_E"
+    },
+    "MT_SkyMirror_Wood": {
+      "map": "TX_SkyMirror_Wood_D",
+      "emissiveMap": "TX_SkyMirror_E"
+    },
+    "MT_SkyMirror_Fade": {
+      "map": "TX_SkyMirror_Fade_D",
+      "emissiveMap": "TX_SkyMirror_Fade_E"
+    },
+    "MT_SkyMirror_background": {
+      "map": "TX_SkyMirror_background",
+      "emissiveMap": null
+    }
+  },
+  "textures": {
+    "lightmap": {
+      "path": "lightmap.webp",
+      "bytes": 797014,
+      "sha256": "175f5e4aa2b20eb94591ab64502bf323c99e61f2395486e62548b32755d8c227"
+    },
+    "TX_SkyMirror_common_E": {
+      "path": "TX_SkyMirror_common_E.webp",
+      "bytes": 15028,
+      "sha256": "7c4971076981dd158bc7441870b08f0a0cb49718a4baf1629be17ed41f255047"
+    },
+    "TX_SkyMirror_common_D": {
+      "path": "TX_SkyMirror_common_D.webp",
+      "bytes": 285856,
+      "sha256": "88a88825e4c6144a2b918b6691f2dcf33867bef1a4f27fc3da48e1ed5dd0aa74"
+    },
+    "TX_SkyMirror_E": {
+      "path": "TX_SkyMirror_E.webp",
+      "bytes": 6794,
+      "sha256": "d4c27ebb299dedabb3cf8cf463892af08172f6a6e50b50fd1d1a5b8235ee8273"
+    },
+    "TX_SkyMirror_D": {
+      "path": "TX_SkyMirror_D.webp",
+      "bytes": 442640,
+      "sha256": "75c22934cdac0b47fc3ccbc1d16f5b8bd2982f93a52333fe5beeeb2d9607e321"
+    },
+    "TX_SkyMirror_Wood_D": {
+      "path": "TX_SkyMirror_Wood_D.webp",
+      "bytes": 459498,
+      "sha256": "414d4ac8457b99d37793ba7e0dcacaefe8bc0ff9482caa80d1c43ee8e1e5c3e4"
+    },
+    "TX_SkyMirror_Fade_E": {
+      "path": "TX_SkyMirror_Fade_E.webp",
+      "bytes": 91822,
+      "sha256": "c95a77bc2e92aa01cd786de31517ab3b644c00c4fc2c84def98424704077d5a8"
+    },
+    "TX_SkyMirror_Fade_D": {
+      "path": "TX_SkyMirror_Fade_D.webp",
+      "bytes": 72424,
+      "sha256": "f7b84db0158f6cc0f8387d4e006ff82ce99ab8b31f3d6991ae19cfaafa84ca1b"
+    },
+    "TX_SkyMirror_background": {
+      "path": "TX_SkyMirror_background.webp",
+      "bytes": 455504,
+      "sha256": "f0b486460a085201ef655b605aeebcfaf723c00e815bdbbad139b4d004f39929"
+    }
+  },
+  "lightmap": "lightmap",
+  "meshes": [
+    {
+      "material": "MT_SkyMirror_common",
+      "attributes": {
+        "position": {
+          "byteOffset": 0,
+          "count": 252,
+          "itemSize": 3,
+          "type": "Float32"
+        },
+        "normal": {
+          "byteOffset": 3024,
+          "count": 252,
+          "itemSize": 3,
+          "type": "Float32"
+        },
+        "uv": {
+          "byteOffset": 6048,
+          "count": 252,
+          "itemSize": 2,
+          "type": "Float32"
+        },
+        "uv1": {
+          "byteOffset": 8064,
+          "count": 252,
+          "itemSize": 2,
+          "type": "Float32"
+        },
+        "index": {
+          "byteOffset": 10080,
+          "count": 624,
+          "itemSize": 1,
+          "type": "Uint32"
+        }
+      }
+    },
+    {
+      "material": "MT_SkyMirror",
+      "attributes": {
+        "position": {
+          "byteOffset": 12576,
+          "count": 73215,
+          "itemSize": 3,
+          "type": "Float32"
+        },
+        "normal": {
+          "byteOffset": 891156,
+          "count": 73215,
+          "itemSize": 3,
+          "type": "Float32"
+        },
+        "uv": {
+          "byteOffset": 1769736,
+          "count": 73215,
+          "itemSize": 2,
+          "type": "Float32"
+        },
+        "uv1": {
+          "byteOffset": 2355456,
+          "count": 73215,
+          "itemSize": 2,
+          "type": "Float32"
+        },
+        "index": {
+          "byteOffset": 2941176,
+          "count": 117114,
+          "itemSize": 1,
+          "type": "Uint32"
+        }
+      }
+    },
+    {
+      "material": "MT_SkyMirror_Wood",
+      "attributes": {
+        "position": {
+          "byteOffset": 3409632,
+          "count": 828,
+          "itemSize": 3,
+          "type": "Float32"
+        },
+        "normal": {
+          "byteOffset": 3419568,
+          "count": 828,
+          "itemSize": 3,
+          "type": "Float32"
+        },
+        "uv": {
+          "byteOffset": 3429504,
+          "count": 828,
+          "itemSize": 2,
+          "type": "Float32"
+        },
+        "uv1": {
+          "byteOffset": 3436128,
+          "count": 828,
+          "itemSize": 2,
+          "type": "Float32"
+        },
+        "index": {
+          "byteOffset": 3442752,
+          "count": 1521,
+          "itemSize": 1,
+          "type": "Uint32"
+        }
+      }
+    },
+    {
+      "material": "MT_SkyMirror_Fade",
+      "attributes": {
+        "position": {
+          "byteOffset": 3448836,
+          "count": 121,
+          "itemSize": 3,
+          "type": "Float32"
+        },
+        "normal": {
+          "byteOffset": 3450288,
+          "count": 121,
+          "itemSize": 3,
+          "type": "Float32"
+        },
+        "uv": {
+          "byteOffset": 3451740,
+          "count": 121,
+          "itemSize": 2,
+          "type": "Float32"
+        },
+        "uv1": {
+          "byteOffset": 3452708,
+          "count": 121,
+          "itemSize": 2,
+          "type": "Float32"
+        },
+        "index": {
+          "byteOffset": 3453676,
+          "count": 600,
+          "itemSize": 1,
+          "type": "Uint32"
+        }
+      }
+    },
+    {
+      "material": "MT_SkyMirror_background",
+      "attributes": {
+        "position": {
+          "byteOffset": 3456076,
+          "count": 51,
+          "itemSize": 3,
+          "type": "Float32"
+        },
+        "normal": {
+          "byteOffset": 3456688,
+          "count": 51,
+          "itemSize": 3,
+          "type": "Float32"
+        },
+        "uv": {
+          "byteOffset": 3457300,
+          "count": 51,
+          "itemSize": 2,
+          "type": "Float32"
+        },
+        "uv1": {
+          "byteOffset": 3457708,
+          "count": 51,
+          "itemSize": 2,
+          "type": "Float32"
+        },
+        "index": {
+          "byteOffset": 3458116,
+          "count": 270,
+          "itemSize": 1,
+          "type": "Uint32"
+        }
+      }
+    }
+  ],
+  "buffer": {
+    "path": "geometry.bin",
+    "bytes": 3459196,
+    "sha256": "165070f7016aa43101329bcfe7bb2feeb70b5796a32f21a5cc583ce0f07bd444"
+  }
+}
