@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { atlasPages, safePath, fileRecord, spineVersion, validateManifest } from '../scripts/manifest.mjs';
+import { atlasPages, safePath, fileRecord, skeletonVersion, spineVersion, validateManifest } from '../scripts/manifest.mjs';
 
 const header = (...strings) => Buffer.concat(strings.map((string) => Buffer.concat([Buffer.from([Buffer.byteLength(string) + 1]), Buffer.from(string)])));
 
@@ -24,6 +24,37 @@ test('skeleton versions are read from the binary header, never assumed', () => {
   assert.equal(spineVersion(header('hash', '3.8.99')), '3.8.99');
   assert.throws(() => spineVersion(Buffer.from([128])));
   assert.throws(() => spineVersion(header('hash', 'bad')));
+});
+
+test('a skeleton file extension must tell the truth about its content', () => {
+  const json = Buffer.from(JSON.stringify({ skeleton: { hash: 'hash', spine: '3.8.99' }, bones: [{ name: 'root' }] }));
+  assert.equal(skeletonVersion('unit.skel', header('hash', '3.8.99')), '3.8.99');
+  assert.equal(skeletonVersion('unit.json', json), '3.8.99');
+  assert.equal(skeletonVersion('unit.json', Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), json])), '3.8.99');
+  assert.throws(() => skeletonVersion('unit.skel', json), /stored as \.skel/);
+  assert.throws(() => skeletonVersion('unit.json', header('hash', '3.8.99')), /not Spine JSON/);
+  assert.throws(() => skeletonVersion('unit.json', Buffer.from('{"skeleton":{"spine":"3.8.99"}}')), /Unrecognized/);
+  assert.throws(() => skeletonVersion('unit.json', Buffer.from('{"bones":[],"skeleton":{"spine":"new"}}')), /Unrecognized/);
+  assert.throws(() => skeletonVersion('unit.json', Buffer.from('{broken')), /Invalid Spine JSON/);
+  assert.throws(() => skeletonVersion('unit.txt', json), /Unknown skeleton file type/);
+});
+
+test('a published model may carry a Spine JSON skeleton, validated like a binary one', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'arkpedia-sd-json-'));
+  const skeleton = Buffer.from(JSON.stringify({ skeleton: { hash: 'hash', spine: '3.8.99' }, bones: [{ name: 'root' }] }));
+  const atlas = Buffer.from('one.png\nsize: 1,1\n'), texture = Buffer.from('test texture');
+  const model = { kind: 'operator', id: 'char_test', variant: 'default', facing: 'front', spineVersion: '3.8.99',
+    source: { repository: 'example/models', commit: 'a'.repeat(40), directory: 'spine/char_test' } };
+  const operatorKey = 'operator/char_test/default/front', operatorPrefix = `models/${operatorKey}/${'a'.repeat(40)}`;
+  await mkdir(path.join(root, operatorPrefix), { recursive: true });
+  for (const [name, bytes] of [['unit.json', skeleton], ['unit.skel', skeleton], ['unit.atlas', atlas], ['one.png', texture]]) await writeFile(path.join(root, operatorPrefix, name), bytes);
+  const at = name => fileRecord(`${operatorPrefix}/${name}`, name.endsWith('.atlas') ? atlas : name.endsWith('.png') ? texture : skeleton);
+  const published = { ...model, skeleton: at('unit.json'), atlas: at('unit.atlas'), textures: [at('one.png')] };
+  try {
+    await validateManifest({ schemaVersion: 1, models: { [operatorKey]: published } }, root);
+    await assert.rejects(validateManifest({ schemaVersion: 1, models: { [operatorKey]: { ...published, skeleton: at('unit.skel') } } }, root), /stored as \.skel/);
+    await assert.rejects(validateManifest({ schemaVersion: 1, models: { [operatorKey]: { ...published, spineVersion: '4.1.0' } } }, root), /skeleton version/);
+  } finally { await rm(root, { recursive: true, force: true }); }
 });
 
 test('manifest publication requires all texture pages and detects altered bytes', async () => {

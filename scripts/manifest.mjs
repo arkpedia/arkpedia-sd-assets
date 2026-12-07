@@ -52,6 +52,31 @@ export function spineVersion(bytes) {
   return version;
 }
 
+/** Whether a path names a skeleton file: Spine binary (.skel) or the JSON export a few original bodies ship as (.json). */
+export const isSkeletonFile = name => /\.(?:skel|json)$/.test(name);
+
+/**
+ * The Spine version of a skeleton file. The extension must tell the truth about the content,
+ * because a player picks its parser by extension: JSON under .skel, or binary under .json, is refused.
+ */
+export function skeletonVersion(name, bytes) {
+  let at = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf ? 3 : 0;
+  while (at < bytes.length && [0x20, 0x09, 0x0a, 0x0d].includes(bytes[at])) at++;
+  const json = bytes[at] === 0x7b;
+  if (name.endsWith('.skel')) {
+    if (json) throw new Error('Spine JSON skeleton stored as .skel');
+    return spineVersion(bytes);
+  }
+  if (!name.endsWith('.json')) throw new Error('Unknown skeleton file type');
+  if (!json) throw new Error('Skeleton stored as .json is not Spine JSON');
+  let data;
+  try { data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)); } catch { throw new Error('Invalid Spine JSON skeleton'); }
+  const version = data?.skeleton?.spine;
+  if (!Array.isArray(data.bones) || typeof version !== 'string' || !/^\d+\.\d+(?:\.\d+)?$/.test(version))
+    throw new Error('Unrecognized Spine JSON skeleton');
+  return version;
+}
+
 export function fileRecord(relativePath, bytes) {
   return { path: safePath(relativePath), bytes: bytes.length, sha256: sha256(bytes) };
 }
@@ -118,8 +143,11 @@ export async function validateManifest(manifest, root) {
       const bytes = await readFile(path.join(root, file.path));
       if (bytes.length !== file.bytes || sha256(bytes) !== file.sha256) throw new Error(`${key}: corrupt file ${file.path}`);
     }
-    if (!model.skeleton.path.endsWith('.skel') || !model.atlas.path.endsWith('.atlas')) throw new Error(`${key}: incorrect file type`);
-    if (spineVersion(await readFile(path.join(root, model.skeleton.path))) !== model.spineVersion) throw new Error(`${key}: incorrect skeleton version`);
+    if (!isSkeletonFile(model.skeleton.path) || !model.atlas.path.endsWith('.atlas')) throw new Error(`${key}: incorrect file type`);
+    let version;
+    try { version = skeletonVersion(model.skeleton.path, await readFile(path.join(root, model.skeleton.path))); }
+    catch (error) { throw new Error(`${key}: ${error.message}`); }
+    if (version !== model.spineVersion) throw new Error(`${key}: incorrect skeleton version`);
     const atlas = await readFile(path.join(root, model.atlas.path), 'utf8');
     const expected = atlasPages(atlas).map((page) => `${path.posix.dirname(model.atlas.path)}/${page}`).sort();
     const actual = model.textures.map((file) => file.path).sort();

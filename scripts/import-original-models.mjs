@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { root } from './import-model.mjs';
-import { atlasPages, component, fileRecord, modelPrefix, safePath, spineVersion, validateManifest } from './manifest.mjs';
+import { atlasPages, component, fileRecord, isSkeletonFile, modelPrefix, safePath, skeletonVersion, validateManifest } from './manifest.mjs';
 
 async function prepareOriginalModels({ metadata, bundle, extractedRoot, destinationRoot }, manifest) {
   const info = JSON.parse(await readFile(metadata, 'utf8'));
@@ -41,9 +41,9 @@ async function prepareOriginalModels({ metadata, bundle, extractedRoot, destinat
       safePath(record.directory);
       const directory = path.resolve(extractedRoot, record.directory);
       const names = Object.keys(record.files);
-      const skel = names.find(name => name.endsWith('.skel'));
+      const skel = names.find(isSkeletonFile);
       const atlas = names.find(name => name.endsWith('.atlas'));
-      if (names.filter(name => name.endsWith('.skel')).length !== 1
+      if (names.filter(isSkeletonFile).length !== 1
         || names.filter(name => name.endsWith('.atlas')).length !== 1) throw new Error(`${id}: ambiguous original model`);
       const bytes = new Map();
       for (const name of names) {
@@ -55,7 +55,7 @@ async function prepareOriginalModels({ metadata, bundle, extractedRoot, destinat
         bytes.set(name, data);
       }
       const pages = atlasPages(bytes.get(atlas).toString('utf8'));
-      if (spineVersion(bytes.get(skel)) !== record.spineVersion
+      if (skeletonVersion(skel, bytes.get(skel)) !== record.spineVersion
         || pages.some(name => !bytes.has(name))) throw new Error(`${id}: incomplete extracted model`);
     // Preserve legacy single-skeleton aliases. Tokens such as Phantom's clone
     // instead provide the exact skeleton selected by each native animator ref.
