@@ -163,6 +163,10 @@ Seven entries are added while preserving all previous 2,994 records, for 3,001 c
 
 Mitm's Cherry-3 retains its original single skeleton, FaceSwitcher, complete atlas and 276×276 embedded-alpha RGBA page. Front/back entries explicitly alias that one model. The native material has no separate alpha texture; decoded pixels are preserved directly. Only the atlas page-size/PMA headers are normalized. Original Start, Idle_1, Attack, Die and Skill_Begin/Loop/End clips remain literal, including the 0.46666666865348816-second attack event. Waste, Idle_2 and Stun_2/3 retain their static zero-duration poses. The pinned avatar is included.
 
+### Original stage devices
+
+Seven stage devices keep their original single-Graphic Spine bodies from the CN token bundle `pkgrps/btl_pfb_tokens_0.ab`: Portable Supply (`trap_009_battery`), Interferential Mine (`trap_012_mine`), Temporary Employer (`trap_016_peon`), Mr.Rumble (`trap_018_bomb`), Shield Guard (`trap_024_npcsld`), Demolition Device (`trap_045_dublst`) and the Allerdale bewards (`trap_087_allady`). The simulator's `tools/arkpedia/extract-native-device-models.py` admits only indexed prefabs whose skeleton, atlas and textures are local to that bundle, and `scripts/import-original-models.mjs` verifies the original bundle and every extracted file before publication. Devices whose artwork lives in another bundle, and the many stage devices drawn as meshes rather than Spine, are not part of this addition.
+
 ### Original default Flowing Shape
 
 Muelsyse's Flowing Shape retains one original skeleton and FaceSwitcher, with explicit front/back aliases. Its native 512×512 RGB and separate alpha pages are merged as premultiplied RGBA, clamping compressed RGB bleed to alpha. The atlas keeps its original regions with normalized page dimensions and PMA headers. The pinned default avatar is included.
