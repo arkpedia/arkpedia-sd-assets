@@ -254083,6 +254083,102 @@
         "width": 237.5,
         "height": 385.5
       }
+    },
+    "operator/char_4213_skybx/website_char_4213_skybx_epoque_62/front": {
+      "kind": "operator",
+      "id": "char_4213_skybx",
+      "variant": "website_char_4213_skybx_epoque_62",
+      "facing": "front",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "97d32049b27929a9d5f4a18018a396d69b5e99d2",
+        "directory": "spine/char_4213_skybx/char_4213_skybx_epoque_62/Front"
+      },
+      "skeleton": {
+        "path": "models/operator/char_4213_skybx/website_char_4213_skybx_epoque_62/front/97d32049b27929a9d5f4a18018a396d69b5e99d2/char_4213_skybx_epoque_62.skel",
+        "bytes": 330613,
+        "sha256": "39802a1a9c55b23aae744f4e8f24e0ee2366137e0b83ecb109e6c89d9d80f5c2"
+      },
+      "atlas": {
+        "path": "models/operator/char_4213_skybx/website_char_4213_skybx_epoque_62/front/97d32049b27929a9d5f4a18018a396d69b5e99d2/char_4213_skybx_epoque_62.atlas",
+        "bytes": 7972,
+        "sha256": "f3ecba96e4ce4c3369373912a8da6db685f15f43ff369c9e9377b15b23d4d6f9"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_4213_skybx/website_char_4213_skybx_epoque_62/front/97d32049b27929a9d5f4a18018a396d69b5e99d2/char_4213_skybx_epoque_62.png",
+          "bytes": 279108,
+          "sha256": "b1cb30c38ffc3a0f06027ca35f7fcd22971f7394f055bd039ad7b3bcfb083d5f"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
+    },
+    "operator/char_4213_skybx/website_char_4213_skybx_epoque_62/back": {
+      "kind": "operator",
+      "id": "char_4213_skybx",
+      "variant": "website_char_4213_skybx_epoque_62",
+      "facing": "back",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "97d32049b27929a9d5f4a18018a396d69b5e99d2",
+        "directory": "spine/char_4213_skybx/char_4213_skybx_epoque_62/Back"
+      },
+      "skeleton": {
+        "path": "models/operator/char_4213_skybx/website_char_4213_skybx_epoque_62/back/97d32049b27929a9d5f4a18018a396d69b5e99d2/char_4213_skybx_epoque_62.skel",
+        "bytes": 228626,
+        "sha256": "93884ec09f0e198856cd8d51fa49457fd5f51fd67c85588838f28b67458572ca"
+      },
+      "atlas": {
+        "path": "models/operator/char_4213_skybx/website_char_4213_skybx_epoque_62/back/97d32049b27929a9d5f4a18018a396d69b5e99d2/char_4213_skybx_epoque_62.atlas",
+        "bytes": 6906,
+        "sha256": "13efc43bd783d4a93ad77ed3fb1512f727803e2a57b5fe24d4f92b852a317f8a"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_4213_skybx/website_char_4213_skybx_epoque_62/back/97d32049b27929a9d5f4a18018a396d69b5e99d2/char_4213_skybx_epoque_62.png",
+          "bytes": 263933,
+          "sha256": "b57b16a421672b1d5c10b5665e0cb77e05fe13d1ca770a6b4b0079361dcf6a18"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
+    },
+    "operator/char_4213_skybx/website_char_4213_skybx_epoque_62/walk": {
+      "kind": "operator",
+      "id": "char_4213_skybx",
+      "variant": "website_char_4213_skybx_epoque_62",
+      "facing": "walk",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "97d32049b27929a9d5f4a18018a396d69b5e99d2",
+        "directory": "spine/char_4213_skybx/build_char_4213_skybx_epoque_62/Spine"
+      },
+      "skeleton": {
+        "path": "models/operator/char_4213_skybx/website_char_4213_skybx_epoque_62/walk/97d32049b27929a9d5f4a18018a396d69b5e99d2/build_char_4213_skybx_epoque_62.skel",
+        "bytes": 381305,
+        "sha256": "b5bfd6b1631531132d8492a609db748e3f3570f75df37ec62503ae7ddc33182a"
+      },
+      "atlas": {
+        "path": "models/operator/char_4213_skybx/website_char_4213_skybx_epoque_62/walk/97d32049b27929a9d5f4a18018a396d69b5e99d2/build_char_4213_skybx_epoque_62.atlas",
+        "bytes": 12638,
+        "sha256": "7098a6a7a7ee2fb15008f695b43758ee742f3585c0bd55ec9dc16973bc97fcbf"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_4213_skybx/website_char_4213_skybx_epoque_62/walk/97d32049b27929a9d5f4a18018a396d69b5e99d2/build_char_4213_skybx_epoque_62.png",
+          "bytes": 1724419,
+          "sha256": "44ccd151cfe3e9d7d9cf9be60c60b0f2f4cb196a3a200b5994701d27d7a8ef76"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
     }
   },
   "websiteSkins": {
@@ -261114,11 +261210,16 @@
       "front": "operator/char_188_helage/website_char_188_helage_snow_9/front",
       "back": "operator/char_188_helage/website_char_188_helage_snow_9/back",
       "walk": "operator/char_188_helage/website_char_188_helage_snow_9/walk"
+    },
+    "char_4213_skybx@epoque#62": {
+      "front": "operator/char_4213_skybx/website_char_4213_skybx_epoque_62/front",
+      "back": "operator/char_4213_skybx/website_char_4213_skybx_epoque_62/back",
+      "walk": "operator/char_4213_skybx/website_char_4213_skybx_epoque_62/walk"
     }
   },
   "websiteSource": {
     "repository": "fexli/ArknightsResource",
-    "commit": "344f8aea8fe5054168352c5b41032df73a2bb736",
+    "commit": "97d32049b27929a9d5f4a18018a396d69b5e99d2",
     "table": "gamedata/excel/skin_table.json",
     "pending": []
   },
