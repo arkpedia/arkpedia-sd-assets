@@ -261219,7 +261219,7 @@
   },
   "websiteSource": {
     "repository": "fexli/ArknightsResource",
-    "commit": "97d32049b27929a9d5f4a18018a396d69b5e99d2",
+    "commit": "6def0f62d59cbdf42f07046cb0064d07c53be578",
     "table": "gamedata/excel/skin_table.json",
     "pending": []
   },
