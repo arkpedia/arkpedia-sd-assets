@@ -127,6 +127,8 @@ This is one verified stage, not automatic coverage of the stage catalogue. The G
 
 `effects/shots/<client version>/` holds the client's battle effects from the official Global Android bundles: 6,920 effects and 3,538 shared pictures, 90 MB combined. They are the flight and impact of every projectile, what a unit plays as it strikes and on whom it hits, what a skill plays as it starts and for as long as it lasts, and conditions such as stun or freeze. `manifest.json` says which projectile a unit fires with its attack and each skill (`units`, `projectiles`), what it plays (`acts`, by unit; `skills`, by skill), and the size and SHA-256 of every effect. An effect lists its particle systems, trails and meshes with their settings from the prefab, curves reduced to the points that matter. Pictures are reduced to 256 pixels. Animators, sub-emitters and disturb or dissolve textures are left out, so a player draws a close likeness, not the client's exact frame. The simulator's `tools/arkpedia/export-shot-effects.py` writes the folder and `tools/arkpedia/shot-art-pin.mjs` pins it.
 
+`effects/shots/26-12-16-16-43-14-34448931/` holds the same for twelve operators that only the CN client has: every effect of their own bundles, 199 effects and 507 pictures, 9 MB, from the official CN Android bundles.
+
 ## Skill effects
 
 `stage-manifest.json` includes `effects.chargeCost`: the five billboard particle emitters and two lossless textures in the original `common_charge_cost_start_01` activation burst shared by Fang and Vanilla. The pack records the verified Global Android bundle checksums, independent RGB/alpha gradient keys, Hermite size curves, burst counts, transforms, angular velocity and birth sub-emitter relation. Its files total about 22 KB.
