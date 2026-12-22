@@ -257342,6 +257342,20 @@
         "y": 71.01,
         "width": 610.3,
         "height": 197.576
+      },
+      "avatar": {
+        "path": "models/operator/token_10072_roland_rabbtr/default/front/b68d67aa2ededfedbfd35a174c848f600e8daead8f4659f2e7d1fd1a82c5a62f/avatar.png",
+        "bytes": 25769,
+        "sha256": "2c973bc57fa747eb4ef4b34b69e16d5410e5fbb30795886926b0e79ae3a7d8c5",
+        "source": {
+          "kind": "cn-native-sprite",
+          "resourceVersion": "26-12-16-16-43-14-34448931",
+          "bundleSha256": "93ef877ada55afdb3ec13a5a034c59abc9e91aa8ecf1831134bf1ac4cda2b49a",
+          "spritePathId": "-1068706009314710332",
+          "texturePathId": "-3732175314187735868",
+          "proof": "source-reviews/roland-rabbtr-avatar.json",
+          "proofSha256": "113ac6d4522fc519a3e1d8e66375b7e1e07bda2753ae0d39804bb0da83fb68c0"
+        }
       }
     },
     "operator/token_10072_roland_rabbtr/default/back": {
@@ -257434,6 +257448,20 @@
         "y": 71.01,
         "width": 610.3,
         "height": 197.576
+      },
+      "avatar": {
+        "path": "models/operator/token_10072_roland_rabbtr/default/back/b68d67aa2ededfedbfd35a174c848f600e8daead8f4659f2e7d1fd1a82c5a62f/avatar.png",
+        "bytes": 25769,
+        "sha256": "2c973bc57fa747eb4ef4b34b69e16d5410e5fbb30795886926b0e79ae3a7d8c5",
+        "source": {
+          "kind": "cn-native-sprite",
+          "resourceVersion": "26-12-16-16-43-14-34448931",
+          "bundleSha256": "93ef877ada55afdb3ec13a5a034c59abc9e91aa8ecf1831134bf1ac4cda2b49a",
+          "spritePathId": "-1068706009314710332",
+          "texturePathId": "-3732175314187735868",
+          "proof": "source-reviews/roland-rabbtr-avatar.json",
+          "proofSha256": "113ac6d4522fc519a3e1d8e66375b7e1e07bda2753ae0d39804bb0da83fb68c0"
+        }
       }
     },
     "operator/token_10067_toledo_tldptm/default/front": {
@@ -257528,7 +257556,21 @@
         }
       },
       "hits": {},
-      "bounds": null
+      "bounds": null,
+      "avatar": {
+        "path": "models/operator/token_10067_toledo_tldptm/default/front/b68d67aa2ededfedbfd35a174c848f600e8daead8f4659f2e7d1fd1a82c5a62f/avatar.png",
+        "bytes": 28149,
+        "sha256": "fec3b060f9dcc99a6acab7f321d28f8b153f599c09a40f959e9917300a9a9476",
+        "source": {
+          "kind": "cn-native-sprite",
+          "resourceVersion": "26-12-16-16-43-14-34448931",
+          "bundleSha256": "93ef877ada55afdb3ec13a5a034c59abc9e91aa8ecf1831134bf1ac4cda2b49a",
+          "spritePathId": "-1746462803534425611",
+          "texturePathId": "-5852769523935227403",
+          "proof": "source-reviews/toledo-tldptm-avatar.json",
+          "proofSha256": "fc0689c16c21d9cfe910e848b25d612179b7b6d22b62b6525b5f9d9eac7cd3bc"
+        }
+      }
     },
     "operator/token_10067_toledo_tldptm/default/back": {
       "kind": "operator",
@@ -257622,7 +257664,21 @@
         }
       },
       "hits": {},
-      "bounds": null
+      "bounds": null,
+      "avatar": {
+        "path": "models/operator/token_10067_toledo_tldptm/default/back/b68d67aa2ededfedbfd35a174c848f600e8daead8f4659f2e7d1fd1a82c5a62f/avatar.png",
+        "bytes": 28149,
+        "sha256": "fec3b060f9dcc99a6acab7f321d28f8b153f599c09a40f959e9917300a9a9476",
+        "source": {
+          "kind": "cn-native-sprite",
+          "resourceVersion": "26-12-16-16-43-14-34448931",
+          "bundleSha256": "93ef877ada55afdb3ec13a5a034c59abc9e91aa8ecf1831134bf1ac4cda2b49a",
+          "spritePathId": "-1746462803534425611",
+          "texturePathId": "-5852769523935227403",
+          "proof": "source-reviews/toledo-tldptm-avatar.json",
+          "proofSha256": "fc0689c16c21d9cfe910e848b25d612179b7b6d22b62b6525b5f9d9eac7cd3bc"
+        }
+      }
     },
     "operator/token_10073_morphs_ghost/default/front": {
       "kind": "operator",
@@ -257715,7 +257771,21 @@
           0.4
         ]
       },
-      "bounds": null
+      "bounds": null,
+      "avatar": {
+        "path": "models/operator/token_10073_morphs_ghost/default/front/b68d67aa2ededfedbfd35a174c848f600e8daead8f4659f2e7d1fd1a82c5a62f/avatar.png",
+        "bytes": 21318,
+        "sha256": "d6fb778ed972f58a2b89599ecc8237e907e1dcdbae674a5b87bae4a6ac73d376",
+        "source": {
+          "kind": "cn-native-sprite",
+          "resourceVersion": "26-12-16-16-43-14-34448931",
+          "bundleSha256": "93ef877ada55afdb3ec13a5a034c59abc9e91aa8ecf1831134bf1ac4cda2b49a",
+          "spritePathId": "2165639711326158611",
+          "texturePathId": "-1687677183714312429",
+          "proof": "source-reviews/morphs-ghost-avatar.json",
+          "proofSha256": "e758872de2e3767bddfbc448c3fc17cd6d100ea5b3c4bfcf71dde000d95aa6e8"
+        }
+      }
     },
     "operator/token_10073_morphs_ghost/default/back": {
       "kind": "operator",
@@ -257808,7 +257878,21 @@
           0.4
         ]
       },
-      "bounds": null
+      "bounds": null,
+      "avatar": {
+        "path": "models/operator/token_10073_morphs_ghost/default/back/b68d67aa2ededfedbfd35a174c848f600e8daead8f4659f2e7d1fd1a82c5a62f/avatar.png",
+        "bytes": 21318,
+        "sha256": "d6fb778ed972f58a2b89599ecc8237e907e1dcdbae674a5b87bae4a6ac73d376",
+        "source": {
+          "kind": "cn-native-sprite",
+          "resourceVersion": "26-12-16-16-43-14-34448931",
+          "bundleSha256": "93ef877ada55afdb3ec13a5a034c59abc9e91aa8ecf1831134bf1ac4cda2b49a",
+          "spritePathId": "2165639711326158611",
+          "texturePathId": "-1687677183714312429",
+          "proof": "source-reviews/morphs-ghost-avatar.json",
+          "proofSha256": "e758872de2e3767bddfbc448c3fc17cd6d100ea5b3c4bfcf71dde000d95aa6e8"
+        }
+      }
     }
   },
   "websiteSkins": {

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "operator": "char_4240_roland",
+  "token": "token_10072_roland_rabbtr",
+  "artworkOnly": true,
+  "enabledOperators": [],
+  "frameParity": false,
+  "foundation": {
+    "path": "data/arkpedia-native-operators/char_4240_roland.json",
+    "sha256": "1c79f576e7e583d195b367b6467390760d51d50d7e020591787a49b76e2462ff"
+  },
+  "recipeSha256": "0a10593ed37bf55539e2ba11dda88a8aab1793d83448662754ab798215d9619e",
+  "sdReview": "source-reviews/roland-rabbtr-avatar.json",
+  "source": {
+    "client": "cn",
+    "resourceVersion": "26-12-16-16-43-14-34448931",
+    "manifestBytes": 3475073,
+    "manifestSha256": "99eb65fece519218dd28781c1f870c4bab813fccf0d41d3892022bbe17e62309",
+    "manifestURL": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-12-16-16-43-14-34448931/hot_update_list.json"
+  },
+  "hub": {
+    "bundle": {
+      "path": "arts/charavatars/avatar_hub.ef6cea.ab",
+      "bytes": 52300,
+      "md5": "f4c36e5749a4b9b36c8513e1dc47b1e3",
+      "sha256": "20690f86218f51cca800e1f760153fc1a95c42115273dd8626204ae0683bb39f",
+      "url": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-12-16-16-43-14-34448931/arts_charavatars_avatar_hub.ef6cea.dat"
+    },
+    "pathId": "-8313957625268538103",
+    "packingTag": "UI_CHAR_AVATAR",
+    "key": "token_10072_roland_rabbtr",
+    "value": "Arts/CharAvatars/token_10072_roland_rabbtr",
+    "index": 655
+  },
+  "sprite": {
+    "bundle": {
+      "path": "spritepack/ui_char_avatar_18.165ea0.ab",
+      "bytes": 1589520,
+      "md5": "4cae494c27543f7e8bb04a7dffb28777",
+      "sha256": "93ef877ada55afdb3ec13a5a034c59abc9e91aa8ecf1831134bf1ac4cda2b49a",
+      "url": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-12-16-16-43-14-34448931/spritepack_ui_char_avatar_18.165ea0.dat"
+    },
+    "container": "dyn/arts/charavatars/token_10072_roland_rabbtr.png",
+    "spritePathId": "-1068706009314710332",
+    "texturePathId": "-3732175314187735868",
+    "name": "token_10072_roland_rabbtr",
+    "rect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 180.0,
+      "height": 180.0
+    },
+    "offset": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "packingRotation": 0
+  },
+  "avatar": {
+    "name": "avatar.png",
+    "bytes": 25769,
+    "sha256": "2c973bc57fa747eb4ef4b34b69e16d5410e5fbb30795886926b0e79ae3a7d8c5",
+    "dimensions": [
+      180,
+      180
+    ],
+    "decodedPixelSha256": "1f26cd0eea73de361afeb57972b1f51400ed6959e8bd453cf54728be61dba318"
+  },
+  "transforms": [
+    "Original named 180x180 RGBA Sprite decoded without resizing, recoloring, pixel edits or a substitute portrait; lossless PNG encoding only"
+  ],
+  "scope": "Original token deployment-card portrait only."
+}
