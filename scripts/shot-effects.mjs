@@ -32,8 +32,10 @@ export async function validateShotEffects(root) {
       for (const node of effect.nodes) {
         const part = node.particles ?? node.trail ?? node.solid;
         if (!part || node.matrix?.length !== 12 || part.mesh && !effect.meshes[part.mesh]) throw Error(`Invalid shot effect part: ${name}`);
-        for (const material of [part.material, part.trail?.material]) for (const map of [material?.map, material?.ram]) if (map && !effect.textures[map]) throw Error(`Missing shot picture: ${name}`);
+        for (const material of [part.material, part.trail?.material]) for (const map of [material?.map, material?.ram, material?.cut?.map, material?.cut2?.map, material?.wave?.map]) if (map && !effect.textures[map]) throw Error(`Missing shot picture: ${name}`);
       }
+      for (const node of effect.nodes) for (const steps of [node.move, node.shown, ...Object.values(node.paint ?? {})])
+        if (steps && (!steps.length || steps.some((step, i) => step.some(v => !Number.isFinite(v)) || i && step[0] < steps[i - 1][0]))) throw Error(`Invalid shot clip: ${name}`);
       count++;
     }
     for (const file of await readdir(path.join(base, version))) if (!used.has(file)) throw Error(`Unlisted shot file: ${file}`);

@@ -23,6 +23,12 @@ test('a changed, an unlisted and an unknown file are refused', async t => {
   const acted = { ...manifest, acts: { char_1: { attack: { cast: [{ n: ['fly', 'fly', 'fly', 'fly'], late: 1 }] } } }, skills: { skchr_1_1: { buff: ['fly'] } } };
   await save(acted); assert.equal(await validateShotEffects(root), 1);
   await save({ ...acted, skills: { skchr_1_1: { buff: ['gone'] } } }); await assert.rejects(validateShotEffects(root), /Unknown effect of skchr_1_1/);
-  await save(manifest); await write('extra.webp', 'x'); await assert.rejects(validateShotEffects(root), /Unlisted/);
+  const other = async node => save({ ...manifest, effects: { fly: await write('fly.json', JSON.stringify({ schemaVersion: 1, nodes: [node], meshes: { m: {} }, textures: { TX: picture } })) } });
+  const part = { matrix: Array(12).fill(0), solid: { mesh: 'm', material: { map: 'TX', cut: { map: 'TX', amount: 0, edge: 1 } } } };
+  await other({ ...part, paint: { tint: [[0, 1, 1, 1, 0], [1, 1, 1, 1, 1]] } }); assert.equal(await validateShotEffects(root), 1);
+  await other({ ...part, shown: [[1, 0], [0, 1]] }); await assert.rejects(validateShotEffects(root), /Invalid shot clip/);
+  await other({ ...part, solid: { mesh: 'm', material: { map: 'TX', wave: { map: 'gone' } } } }); await assert.rejects(validateShotEffects(root), /Missing shot picture/);
+  await other(part);
+  await write('extra.webp', 'x'); await assert.rejects(validateShotEffects(root), /Unlisted/);
   await rm(path.join(dir, 'extra.webp')); await write('tx.webp', 'changed'); await assert.rejects(validateShotEffects(root), /checksum/);
 });
