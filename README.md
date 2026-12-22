@@ -121,6 +121,8 @@ The [active simulator](https://github.com/arkpedia/arkpedia-stage-simulator) con
 
 This is one verified stage, not automatic coverage of the stage catalogue. The GPL simulator's `tools/arkpedia/stages/export-scene.py` performs the extraction from the official scene, theme and lighting bundles. No Stronghold release media is used. The web renderer approximates the game shader; game assets alone do not establish identical lighting or battle behavior.
 
+`stages/devices/<client version>/` holds the client's own models of 18 stage devices (turrets, altars, pillars, crates) from the official Global Android bundles, 1.2 MB combined. `manifest.json` lists each model with its source asset, size and SHA-256. The simulator's `tools/arkpedia/export-device-models.py` writes the folder and `tools/arkpedia/device-art-pin.mjs` pins it.
+
 ## Skill effects
 
 `stage-manifest.json` includes `effects.chargeCost`: the five billboard particle emitters and two lossless textures in the original `common_charge_cost_start_01` activation burst shared by Fang and Vanilla. The pack records the verified Global Android bundle checksums, independent RGB/alpha gradient keys, Hermite size curves, burst counts, transforms, angular velocity and birth sub-emitter relation. Its files total about 22 KB.
