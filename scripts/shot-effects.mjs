@@ -9,7 +9,7 @@ export async function validateShotEffects(root) {
   let count = 0;
   for (const version of await readdir(base)) {
     const manifest = JSON.parse(await readFile(path.join(base, version, 'manifest.json'), 'utf8'));
-    if (manifest.schemaVersion !== 1 || manifest.version !== version || manifest.provider !== 'official-global-android') throw Error('Invalid shot manifest');
+    if (manifest.schemaVersion !== 1 || manifest.version !== version || !['official-global-android', 'official-cn-android'].includes(manifest.provider)) throw Error('Invalid shot manifest');
     const used = new Map([['manifest.json', '']]);
     const checked = async entry => {
       if (!/^[a-z0-9_]+\.(json|webp)$/.test(entry?.path ?? '')) throw Error('Invalid shot file reference');
