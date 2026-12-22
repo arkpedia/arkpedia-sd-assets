@@ -12,3 +12,5 @@ console.log('Validated stage scenery files and geometry');
 const {validateNativeEffects}=await import('./native-effects.mjs');
 const native=JSON.parse(await readFile(path.join(root,'native-effect-manifest.json'),'utf8'));
 console.log(`Validated ${await validateNativeEffects(native,root)} native effect packages`);
+const {validateStageDevices}=await import('./stage-devices.mjs');
+console.log(`Validated ${await validateStageDevices(root)} stage device models`);
