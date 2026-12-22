@@ -123,9 +123,9 @@ This is one verified stage, not automatic coverage of the stage catalogue. The G
 
 `stages/devices/<client version>/` holds the client's own models of 18 stage devices (turrets, altars, pillars, crates) from the official Global Android bundles, 1.2 MB combined. `manifest.json` lists each model with its source asset, size and SHA-256. The simulator's `tools/arkpedia/export-device-models.py` writes the folder and `tools/arkpedia/device-art-pin.mjs` pins it.
 
-## Shot effects
+## Battle effects
 
-`effects/shots/<client version>/` holds the flight and impact effects of the projectiles that operators, enemies, summons and devices fire, from the official Global Android bundles: 1,834 effects and 1,754 shared pictures, 29 MB combined. `manifest.json` says which projectile a unit fires with its attack and each skill, which effects that projectile has, and the size and SHA-256 of every effect. An effect lists its particle systems, trails and meshes with their settings from the prefab, curves reduced to the points that matter. Pictures are reduced to 256 pixels. Animators, sub-emitters and disturb or dissolve textures are left out, so a player draws a close likeness, not the client's exact frame. The simulator's `tools/arkpedia/export-shot-effects.py` writes the folder and `tools/arkpedia/shot-art-pin.mjs` pins it.
+`effects/shots/<client version>/` holds the client's battle effects from the official Global Android bundles: 6,920 effects and 3,538 shared pictures, 90 MB combined. They are the flight and impact of every projectile, what a unit plays as it strikes and on whom it hits, what a skill plays as it starts and for as long as it lasts, and conditions such as stun or freeze. `manifest.json` says which projectile a unit fires with its attack and each skill (`units`, `projectiles`), what it plays (`acts`, by unit; `skills`, by skill), and the size and SHA-256 of every effect. An effect lists its particle systems, trails and meshes with their settings from the prefab, curves reduced to the points that matter. Pictures are reduced to 256 pixels. Animators, sub-emitters and disturb or dissolve textures are left out, so a player draws a close likeness, not the client's exact frame. The simulator's `tools/arkpedia/export-shot-effects.py` writes the folder and `tools/arkpedia/shot-art-pin.mjs` pins it.
 
 ## Skill effects
 

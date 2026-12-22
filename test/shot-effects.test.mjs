@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateShotEffects } from '../scripts/shot-effects.mjs';
 
-test('every shot effect matches its manifest', async () => { assert.ok(await validateShotEffects(fileURLToPath(new URL('..', import.meta.url))) >= 1800); });
+test('every shot effect matches its manifest', async () => { assert.ok(await validateShotEffects(fileURLToPath(new URL('..', import.meta.url))) >= 6900); });
 test('a changed, an unlisted and an unknown file are refused', async t => {
   const root = await mkdtemp(path.join(tmpdir(), 'shots-')), dir = path.join(root, 'effects/shots/v');
   t.after(() => rm(root, { recursive: true }));
@@ -20,6 +20,9 @@ test('a changed, an unlisted and an unknown file are refused', async t => {
   await save(manifest); assert.equal(await validateShotEffects(root), 1);
   await save({ ...manifest, projectiles: { p: { fly: 'other' } } }); await assert.rejects(validateShotEffects(root), /Unknown effect/);
   await save({ ...manifest, units: { char_1: { attack: 'q' } } }); await assert.rejects(validateShotEffects(root), /Unknown projectile/);
+  const acted = { ...manifest, acts: { char_1: { attack: { cast: [{ n: ['fly', 'fly', 'fly', 'fly'], late: 1 }] } } }, skills: { skchr_1_1: { buff: ['fly'] } } };
+  await save(acted); assert.equal(await validateShotEffects(root), 1);
+  await save({ ...acted, skills: { skchr_1_1: { buff: ['gone'] } } }); await assert.rejects(validateShotEffects(root), /Unknown effect of skchr_1_1/);
   await save(manifest); await write('extra.webp', 'x'); await assert.rejects(validateShotEffects(root), /Unlisted/);
   await rm(path.join(dir, 'extra.webp')); await write('tx.webp', 'changed'); await assert.rejects(validateShotEffects(root), /checksum/);
 });
