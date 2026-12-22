@@ -1,0 +1,39 @@
+// Shot effects are game artwork; this validation code is MIT-licensed.
+import { readFile, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+
+/** Checks every effects/shots/<client version>/manifest.json, its effects and their pictures. Returns the count. */
+export async function validateShotEffects(root) {
+  const base = path.join(root, 'effects/shots');
+  let count = 0;
+  for (const version of await readdir(base)) {
+    const manifest = JSON.parse(await readFile(path.join(base, version, 'manifest.json'), 'utf8'));
+    if (manifest.schemaVersion !== 1 || manifest.version !== version || manifest.provider !== 'official-global-android') throw Error('Invalid shot manifest');
+    const used = new Map([['manifest.json', '']]);
+    const checked = async entry => {
+      if (!/^[a-z0-9_]+\.(json|webp)$/.test(entry?.path ?? '')) throw Error('Invalid shot file reference');
+      // Effects share pictures: each is read once, but every reference to it has to agree.
+      if (used.has(entry.path)) { if (used.get(entry.path) !== entry.sha256) throw Error(`Shot checksum mismatch: ${entry.path}`); return null; }
+      const bytes = await readFile(path.join(base, version, entry.path));
+      if (bytes.length !== entry.bytes || createHash('sha256').update(bytes).digest('hex') !== entry.sha256) throw Error(`Shot checksum mismatch: ${entry.path}`);
+      used.set(entry.path, entry.sha256);
+      return bytes;
+    };
+    for (const [unit, shots] of Object.entries(manifest.units)) for (const key of Object.values(shots)) if (!manifest.projectiles[key]) throw Error(`Unknown projectile of ${unit}: ${key}`);
+    for (const [key, { fly, hit = [], mark = [] }] of Object.entries(manifest.projectiles)) for (const name of [fly, ...hit, ...mark]) if (name && !manifest.effects[name]) throw Error(`Unknown effect of ${key}: ${name}`);
+    for (const [name, entry] of Object.entries(manifest.effects)) {
+      const effect = JSON.parse(await checked(entry));
+      if (effect.schemaVersion !== 1 || !effect.nodes?.length) throw Error(`Invalid shot effect: ${name}`);
+      for (const texture of Object.values(effect.textures)) await checked(texture);
+      for (const node of effect.nodes) {
+        const part = node.particles ?? node.trail ?? node.solid;
+        if (!part || node.matrix?.length !== 12 || part.mesh && !effect.meshes[part.mesh]) throw Error(`Invalid shot effect part: ${name}`);
+        for (const material of [part.material, part.trail?.material]) for (const map of [material?.map, material?.ram]) if (map && !effect.textures[map]) throw Error(`Missing shot picture: ${name}`);
+      }
+      count++;
+    }
+    for (const file of await readdir(path.join(base, version))) if (!used.has(file)) throw Error(`Unlisted shot file: ${file}`);
+  }
+  return count;
+}
