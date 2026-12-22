@@ -46,7 +46,10 @@ test('all 374 pinned catalogue originals have inspected facings with exact manif
   assert.equal(battleDefaults.filter(model=>catalogueIds.has(model.id)).length,
     catalogue.inventory.operatorFacingEntries);
   assert.deepEqual(battleDefaults.filter(model=>model.source.kind==='assetbundle' && model.id.startsWith('char_') && !catalogueIds.has(model.id))
-    .map(model=>`${model.id}/${model.facing}`).sort(), ['char_1001_amiya2/back','char_1001_amiya2/front','char_1037_amiya3/back','char_1037_amiya3/front']);
+    .map(model=>`${model.id}/${model.facing}`).sort(), ['char_1001_amiya2','char_1037_amiya3',
+    // CN client 26-12-16, newer than the pinned mirror.
+    'char_393_toledo','char_4152_morphs','char_4169_caledo','char_4170_hdbell','char_4231_clemnt','char_4232_hbound',
+    'char_4240_roland','char_4241_renatu','char_4244_tocka','char_4245_alga','char_4246_dminon','char_4247_oxi'].flatMap(id=>[`${id}/back`,`${id}/front`]));
   assert.equal(catalogue.inventory.operatorFacingEntries,748);
   assert.equal(catalogue.inventory.newlyImportedOperators,204);
 });
