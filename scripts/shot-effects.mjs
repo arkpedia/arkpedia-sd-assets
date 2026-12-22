@@ -22,6 +22,9 @@ export async function validateShotEffects(root) {
     };
     for (const [unit, shots] of Object.entries(manifest.units)) for (const key of Object.values(shots)) if (!manifest.projectiles[key]) throw Error(`Unknown projectile of ${unit}: ${key}`);
     for (const [key, { fly, hit = [], mark = [] }] of Object.entries(manifest.projectiles)) for (const name of [fly, ...hit, ...mark]) if (name && !manifest.effects[name]) throw Error(`Unknown effect of ${key}: ${name}`);
+    const names = value => typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(names) : names(value.n);
+    for (const [owner, act] of [...Object.entries(manifest.acts ?? {}).flatMap(([unit, slots]) => Object.entries(slots).map(([slot, act]) => [`${unit} ${slot}`, act])), ...Object.entries(manifest.skills ?? {})])
+      for (const name of names(Object.values(act))) if (!manifest.effects[name]) throw Error(`Unknown effect of ${owner}: ${name}`);
     for (const [name, entry] of Object.entries(manifest.effects)) {
       const effect = JSON.parse(await checked(entry));
       if (effect.schemaVersion !== 1 || !effect.nodes?.length) throw Error(`Invalid shot effect: ${name}`);
