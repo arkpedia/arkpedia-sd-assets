@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateStageScenes } from '../scripts/stage-scenes.mjs';
 
-test('every stage scene matches its manifest', async () => { assert.ok(await validateStageScenes(fileURLToPath(new URL('..', import.meta.url))) >= 331); });
+test('every stage scene matches its manifest', async () => { assert.ok(await validateStageScenes(fileURLToPath(new URL('..', import.meta.url))) >= 414); });
 test('changed, unlisted, missing and broken scenes are refused', async t => {
   const root = await mkdtemp(path.join(tmpdir(), 'scenes-')), dir = path.join(root, 'stages/scenes/v');
   t.after(() => rm(root, { recursive: true }));
