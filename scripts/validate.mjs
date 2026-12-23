@@ -16,3 +16,5 @@ const {validateStageDevices}=await import('./stage-devices.mjs');
 const {validateShotEffects}=await import('./shot-effects.mjs');
 console.log(`Validated ${await validateStageDevices(root)} stage device models`);
 console.log(`Validated ${await validateShotEffects(root)} shot effects`);
+const {validateStageScenes}=await import('./stage-scenes.mjs');
+console.log(`Validated ${await validateStageScenes(root)} stage scenes`);
