@@ -11,14 +11,15 @@ export async function validateShotEffects(root, folder = 'effects/shots') {
   let count = 0;
   for (const version of await readdir(base)) {
     const manifest = JSON.parse(await readFile(path.join(base, version, 'manifest.json'), 'utf8'));
-    if (manifest.schemaVersion !== 1 || manifest.version !== version || !['official-global-android', 'official-cn-android'].includes(manifest.provider)) throw Error('Invalid shot manifest');
+    // Version 2, of the battle effects, lists an effect as [size, start of its checksum, file if not called as the effect].
+    if (![1, 2].includes(manifest.schemaVersion) || manifest.version !== version || !['official-global-android', 'official-cn-android'].includes(manifest.provider)) throw Error('Invalid shot manifest');
     const used = new Map([['manifest.json', '']]);
     const checked = async entry => {
       if (!/^[a-z0-9_-]+\.(json|webp)$/.test(entry?.path ?? '')) throw Error('Invalid shot file reference');
       // Effects share pictures: each is read once, but every reference to it has to agree.
       if (used.has(entry.path)) { if (used.get(entry.path) !== entry.sha256) throw Error(`Shot checksum mismatch: ${entry.path}`); return null; }
       const bytes = await readFile(path.join(base, version, entry.path));
-      if (bytes.length !== entry.bytes || createHash('sha256').update(bytes).digest('hex') !== entry.sha256) throw Error(`Shot checksum mismatch: ${entry.path}`);
+      if (!/^(?:[a-f0-9]{16}|[a-f0-9]{64})$/.test(entry.sha256) || bytes.length !== entry.bytes || !createHash('sha256').update(bytes).digest('hex').startsWith(entry.sha256)) throw Error(`Shot checksum mismatch: ${entry.path}`);
       used.set(entry.path, entry.sha256);
       return bytes;
     };
@@ -28,11 +29,12 @@ export async function validateShotEffects(root, folder = 'effects/shots') {
       for (const [name, ...by] of [...map, ...(screen ? [[screen, 0, 0, 0]] : [])]) if (!manifest.effects[name] || by.length !== 3 || !by.every(Number.isFinite)) throw Error(`Unknown effect of ${level}: ${name}`);
       if (haze && (![haze.from, haze.way].every(v => v?.length === 3 && v.every(Number.isFinite)) || !(haze.far > 0) || haze.color?.length !== 4)) throw Error(`Invalid haze: ${level}`);
     }
+    const listed = (name, entry) => manifest.schemaVersion === 1 ? entry : { path: `${entry?.[2] ?? name}.json`, bytes: entry?.[0], sha256: entry?.[1] };
     const names = value => typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(names) : names(value.n);
     for (const [owner, act] of [...Object.entries(manifest.acts ?? {}).flatMap(([unit, slots]) => Object.entries(slots).map(([slot, act]) => [`${unit} ${slot}`, act])), ...Object.entries(manifest.skills ?? {})])
       for (const name of names(Object.values(act))) if (!manifest.effects[name]) throw Error(`Unknown effect of ${owner}: ${name}`);
     for (const [name, entry] of Object.entries(manifest.effects)) {
-      const effect = JSON.parse(await checked(entry));
+      const effect = JSON.parse(await checked(listed(name, entry)));
       if (effect.schemaVersion !== 1 || !effect.nodes?.length) throw Error(`Invalid shot effect: ${name}`);
       for (const texture of Object.values(effect.textures)) await checked(texture);
       for (const node of effect.nodes) {
