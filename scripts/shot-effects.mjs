@@ -3,16 +3,18 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 
+/** Checks every effects/stages/<client version>/manifest.json, its effects, their pictures and what each level names. Returns the count. */
+export const validateStageEffects = root => validateShotEffects(root, 'effects/stages');
 /** Checks every effects/shots/<client version>/manifest.json, its effects and their pictures. Returns the count. */
-export async function validateShotEffects(root) {
-  const base = path.join(root, 'effects/shots');
+export async function validateShotEffects(root, folder = 'effects/shots') {
+  const base = path.join(root, folder);
   let count = 0;
   for (const version of await readdir(base)) {
     const manifest = JSON.parse(await readFile(path.join(base, version, 'manifest.json'), 'utf8'));
     if (manifest.schemaVersion !== 1 || manifest.version !== version || !['official-global-android', 'official-cn-android'].includes(manifest.provider)) throw Error('Invalid shot manifest');
     const used = new Map([['manifest.json', '']]);
     const checked = async entry => {
-      if (!/^[a-z0-9_]+\.(json|webp)$/.test(entry?.path ?? '')) throw Error('Invalid shot file reference');
+      if (!/^[a-z0-9_-]+\.(json|webp)$/.test(entry?.path ?? '')) throw Error('Invalid shot file reference');
       // Effects share pictures: each is read once, but every reference to it has to agree.
       if (used.has(entry.path)) { if (used.get(entry.path) !== entry.sha256) throw Error(`Shot checksum mismatch: ${entry.path}`); return null; }
       const bytes = await readFile(path.join(base, version, entry.path));
@@ -20,8 +22,12 @@ export async function validateShotEffects(root) {
       used.set(entry.path, entry.sha256);
       return bytes;
     };
-    for (const [unit, shots] of Object.entries(manifest.units)) for (const key of Object.values(shots)) if (!manifest.projectiles[key]) throw Error(`Unknown projectile of ${unit}: ${key}`);
-    for (const [key, { fly, hit = [], mark = [] }] of Object.entries(manifest.projectiles)) for (const name of [fly, ...hit, ...mark]) if (name && !manifest.effects[name]) throw Error(`Unknown effect of ${key}: ${name}`);
+    for (const [unit, shots] of Object.entries(manifest.units ?? {})) for (const key of Object.values(shots)) if (!manifest.projectiles[key]) throw Error(`Unknown projectile of ${unit}: ${key}`);
+    for (const [key, { fly, hit = [], mark = [] }] of Object.entries(manifest.projectiles ?? {})) for (const name of [fly, ...hit, ...mark]) if (name && !manifest.effects[name]) throw Error(`Unknown effect of ${key}: ${name}`);
+    for (const [level, { map = [], screen, haze }] of Object.entries(manifest.levels ?? {})) {
+      for (const [name, ...by] of [...map, ...(screen ? [[screen, 0, 0, 0]] : [])]) if (!manifest.effects[name] || by.length !== 3 || !by.every(Number.isFinite)) throw Error(`Unknown effect of ${level}: ${name}`);
+      if (haze && (![haze.from, haze.way].every(v => v?.length === 3 && v.every(Number.isFinite)) || !(haze.far > 0) || haze.color?.length !== 4)) throw Error(`Invalid haze: ${level}`);
+    }
     const names = value => typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(names) : names(value.n);
     for (const [owner, act] of [...Object.entries(manifest.acts ?? {}).flatMap(([unit, slots]) => Object.entries(slots).map(([slot, act]) => [`${unit} ${slot}`, act])), ...Object.entries(manifest.skills ?? {})])
       for (const name of names(Object.values(act))) if (!manifest.effects[name]) throw Error(`Unknown effect of ${owner}: ${name}`);

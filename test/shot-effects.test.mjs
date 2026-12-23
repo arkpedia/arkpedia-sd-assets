@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateShotEffects } from '../scripts/shot-effects.mjs';
+import { validateShotEffects, validateStageEffects } from '../scripts/shot-effects.mjs';
 
 test('every shot effect matches its manifest', async () => { assert.ok(await validateShotEffects(fileURLToPath(new URL('..', import.meta.url))) >= 6900); });
 test('a changed, an unlisted and an unknown file are refused', async t => {
@@ -31,4 +31,16 @@ test('a changed, an unlisted and an unknown file are refused', async t => {
   await other(part);
   await write('extra.webp', 'x'); await assert.rejects(validateShotEffects(root), /Unlisted/);
   await rm(path.join(dir, 'extra.webp')); await write('tx.webp', 'changed'); await assert.rejects(validateShotEffects(root), /checksum/);
+});
+test('every stage effect matches its manifest, and a level names only known ones', async t => {
+  assert.ok(await validateStageEffects(fileURLToPath(new URL('..', import.meta.url))) >= 137);
+  const root = await mkdtemp(path.join(tmpdir(), 'stage-effects-')), dir = path.join(root, 'effects/stages/v');
+  t.after(() => rm(root, { recursive: true }));
+  await mkdir(dir, { recursive: true });
+  const save = levels => writeFile(path.join(dir, 'manifest.json'), JSON.stringify({ schemaVersion: 1, version: 'v', provider: 'official-global-android', effects: {}, levels }));
+  const haze = { from: [0, 0, 0], way: [0, 1, 0], far: 9, color: [1, 1, 1, 1] };
+  await save({ a: { haze } }); assert.equal(await validateStageEffects(root), 0);
+  await save({ a: { map: [['gone', 0, 0, 0]] } }); await assert.rejects(validateStageEffects(root), /Unknown effect of a/);
+  await save({ a: { screen: 'gone' } }); await assert.rejects(validateStageEffects(root), /Unknown effect of a/);
+  await save({ a: { haze: { ...haze, far: 0 } } }); await assert.rejects(validateStageEffects(root), /Invalid haze/);
 });
