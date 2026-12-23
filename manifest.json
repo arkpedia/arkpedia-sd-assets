@@ -257893,6 +257893,294 @@
           "proofSha256": "e758872de2e3767bddfbc448c3fc17cd6d100ea5b3c4bfcf71dde000d95aa6e8"
         }
       }
+    },
+    "operator/char_002_amiya/website_char_002_amiya_sale_21/front": {
+      "kind": "operator",
+      "id": "char_002_amiya",
+      "variant": "website_char_002_amiya_sale_21",
+      "facing": "front",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "d414c94f2fa2de1506901760ff9ccd823b864050",
+        "directory": "spine/char_002_amiya/char_002_amiya_sale_21/Front"
+      },
+      "skeleton": {
+        "path": "models/operator/char_002_amiya/website_char_002_amiya_sale_21/front/d414c94f2fa2de1506901760ff9ccd823b864050/char_002_amiya_sale_21.skel",
+        "bytes": 707544,
+        "sha256": "0c5f4eed0c06a8cc1c80df1cd58b82a85d990c331cb4018f2595808e77b559db"
+      },
+      "atlas": {
+        "path": "models/operator/char_002_amiya/website_char_002_amiya_sale_21/front/d414c94f2fa2de1506901760ff9ccd823b864050/char_002_amiya_sale_21.atlas",
+        "bytes": 13875,
+        "sha256": "bc1467724cc6c6cb2f3f93ed32569aa7e569b5714bb818223faeb0d05cd067a6"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_002_amiya/website_char_002_amiya_sale_21/front/d414c94f2fa2de1506901760ff9ccd823b864050/char_002_amiya_sale_21.png",
+          "bytes": 274346,
+          "sha256": "249ce9e89ba63b935a758156fc1d68c64e616b4ff3d353432f9f93566e61faf4"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
+    },
+    "operator/char_002_amiya/website_char_002_amiya_sale_21/back": {
+      "kind": "operator",
+      "id": "char_002_amiya",
+      "variant": "website_char_002_amiya_sale_21",
+      "facing": "back",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "d414c94f2fa2de1506901760ff9ccd823b864050",
+        "directory": "spine/char_002_amiya/char_002_amiya_sale_21/Back"
+      },
+      "skeleton": {
+        "path": "models/operator/char_002_amiya/website_char_002_amiya_sale_21/back/d414c94f2fa2de1506901760ff9ccd823b864050/char_002_amiya_sale_21.skel",
+        "bytes": 443410,
+        "sha256": "ca72c8fa048a9fe6a431b44a01b217ec74a49f1550a8aaa5578402029023edd5"
+      },
+      "atlas": {
+        "path": "models/operator/char_002_amiya/website_char_002_amiya_sale_21/back/d414c94f2fa2de1506901760ff9ccd823b864050/char_002_amiya_sale_21.atlas",
+        "bytes": 7877,
+        "sha256": "b4d86258fe1861b4909269c1061bec8778cc1db0b2772df86da0562f57ca94d5"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_002_amiya/website_char_002_amiya_sale_21/back/d414c94f2fa2de1506901760ff9ccd823b864050/char_002_amiya_sale_21.png",
+          "bytes": 255563,
+          "sha256": "e38fb1b8e848c36a116e092e92deb49ce9acb668240583ceec9af63bd56ebaf9"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
+    },
+    "operator/char_002_amiya/website_char_002_amiya_sale_21/walk": {
+      "kind": "operator",
+      "id": "char_002_amiya",
+      "variant": "website_char_002_amiya_sale_21",
+      "facing": "walk",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "d414c94f2fa2de1506901760ff9ccd823b864050",
+        "directory": "spine/char_002_amiya/build_char_002_amiya_sale_21/Spine"
+      },
+      "skeleton": {
+        "path": "models/operator/char_002_amiya/website_char_002_amiya_sale_21/walk/d414c94f2fa2de1506901760ff9ccd823b864050/build_char_002_amiya_sale_21.skel",
+        "bytes": 847248,
+        "sha256": "e4f1338159e949cdf1423a07cb382139182cf9f489340e927d3473886026f379"
+      },
+      "atlas": {
+        "path": "models/operator/char_002_amiya/website_char_002_amiya_sale_21/walk/d414c94f2fa2de1506901760ff9ccd823b864050/build_char_002_amiya_sale_21.atlas",
+        "bytes": 15675,
+        "sha256": "3993d13cc87ef1fece7d2b38b57630227a7f737b5cf7be826b46c6a7ec4e09fe"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_002_amiya/website_char_002_amiya_sale_21/walk/d414c94f2fa2de1506901760ff9ccd823b864050/build_char_002_amiya_sale_21.png",
+          "bytes": 1422050,
+          "sha256": "09623f7d9b57fd1ee2b7026b83ef2d371447a838949b2fae8885c73f9323f09e"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
+    },
+    "operator/char_4133_logos/website_char_4133_logos_sale_21/front": {
+      "kind": "operator",
+      "id": "char_4133_logos",
+      "variant": "website_char_4133_logos_sale_21",
+      "facing": "front",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "d414c94f2fa2de1506901760ff9ccd823b864050",
+        "directory": "spine/char_4133_logos/char_4133_logos_sale_21/Front"
+      },
+      "skeleton": {
+        "path": "models/operator/char_4133_logos/website_char_4133_logos_sale_21/front/d414c94f2fa2de1506901760ff9ccd823b864050/char_4133_logos_sale_21.skel",
+        "bytes": 776980,
+        "sha256": "43b09c1b280dd43d0964a25558ffc5f59ffc36a51a80210eb637ac1bc4f23a51"
+      },
+      "atlas": {
+        "path": "models/operator/char_4133_logos/website_char_4133_logos_sale_21/front/d414c94f2fa2de1506901760ff9ccd823b864050/char_4133_logos_sale_21.atlas",
+        "bytes": 12645,
+        "sha256": "29fda035d824468efba9acca98c415ba17d9c646c567ef1ef0abdd51cbd28da8"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_4133_logos/website_char_4133_logos_sale_21/front/d414c94f2fa2de1506901760ff9ccd823b864050/char_4133_logos_sale_21.png",
+          "bytes": 355556,
+          "sha256": "1a2497c6e8ff0880ad01143bb7c312bb1036aaa064a166f547de7404c4704c10"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
+    },
+    "operator/char_4133_logos/website_char_4133_logos_sale_21/back": {
+      "kind": "operator",
+      "id": "char_4133_logos",
+      "variant": "website_char_4133_logos_sale_21",
+      "facing": "back",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "d414c94f2fa2de1506901760ff9ccd823b864050",
+        "directory": "spine/char_4133_logos/char_4133_logos_sale_21/Back"
+      },
+      "skeleton": {
+        "path": "models/operator/char_4133_logos/website_char_4133_logos_sale_21/back/d414c94f2fa2de1506901760ff9ccd823b864050/char_4133_logos_sale_21.skel",
+        "bytes": 521435,
+        "sha256": "b06ed52ee394721e0141ebf3f12587b098e4e607b296294d3225d95b27434f7d"
+      },
+      "atlas": {
+        "path": "models/operator/char_4133_logos/website_char_4133_logos_sale_21/back/d414c94f2fa2de1506901760ff9ccd823b864050/char_4133_logos_sale_21.atlas",
+        "bytes": 8358,
+        "sha256": "623bcc7cea373ea5e7ce3d5c847480d9e9ae3ff08d3bd7f5b76a6bf29995ead8"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_4133_logos/website_char_4133_logos_sale_21/back/d414c94f2fa2de1506901760ff9ccd823b864050/char_4133_logos_sale_21.png",
+          "bytes": 289874,
+          "sha256": "a4298164e5244b918641243f24b0daede60df5a670a893b7c499f5e55cdebc1b"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
+    },
+    "operator/char_4133_logos/website_char_4133_logos_sale_21/walk": {
+      "kind": "operator",
+      "id": "char_4133_logos",
+      "variant": "website_char_4133_logos_sale_21",
+      "facing": "walk",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "d414c94f2fa2de1506901760ff9ccd823b864050",
+        "directory": "spine/char_4133_logos/build_char_4133_logos_sale_21/Spine"
+      },
+      "skeleton": {
+        "path": "models/operator/char_4133_logos/website_char_4133_logos_sale_21/walk/d414c94f2fa2de1506901760ff9ccd823b864050/build_char_4133_logos_sale_21.skel",
+        "bytes": 631522,
+        "sha256": "36b7127fadb5ebe11011da8027c5390c8bc7d53a37c69d28e0bb0d781a9870d9"
+      },
+      "atlas": {
+        "path": "models/operator/char_4133_logos/website_char_4133_logos_sale_21/walk/d414c94f2fa2de1506901760ff9ccd823b864050/build_char_4133_logos_sale_21.atlas",
+        "bytes": 13099,
+        "sha256": "c3000ad0047fa1334e3171cd7138659b8f8269d552c245de0ef4dbdc49676da0"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_4133_logos/website_char_4133_logos_sale_21/walk/d414c94f2fa2de1506901760ff9ccd823b864050/build_char_4133_logos_sale_21.png",
+          "bytes": 1162245,
+          "sha256": "751b535e22e39b799b51ba0d86972c87feefb3eb2d957818c61dc73f55c921da"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
+    },
+    "operator/char_4132_ascln/website_char_4132_ascln_sale_21/front": {
+      "kind": "operator",
+      "id": "char_4132_ascln",
+      "variant": "website_char_4132_ascln_sale_21",
+      "facing": "front",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "d414c94f2fa2de1506901760ff9ccd823b864050",
+        "directory": "spine/char_4132_ascln/char_4132_ascln_sale_21/Front"
+      },
+      "skeleton": {
+        "path": "models/operator/char_4132_ascln/website_char_4132_ascln_sale_21/front/d414c94f2fa2de1506901760ff9ccd823b864050/char_4132_ascln_sale_21.skel",
+        "bytes": 414525,
+        "sha256": "fa9c2e3f6723a98993472586bfdb6f357deb17f649cc37cbb30a445eb3e4d8c5"
+      },
+      "atlas": {
+        "path": "models/operator/char_4132_ascln/website_char_4132_ascln_sale_21/front/d414c94f2fa2de1506901760ff9ccd823b864050/char_4132_ascln_sale_21.atlas",
+        "bytes": 15497,
+        "sha256": "2991bf7376215a538476bb38745c781a8bfdc6c37c3f6740c5100d873bd7fa31"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_4132_ascln/website_char_4132_ascln_sale_21/front/d414c94f2fa2de1506901760ff9ccd823b864050/char_4132_ascln_sale_21.png",
+          "bytes": 314278,
+          "sha256": "3f0d54da30869f45922098d962f95224e962cbb51c5a343563cdc319d8f6bdea"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
+    },
+    "operator/char_4132_ascln/website_char_4132_ascln_sale_21/back": {
+      "kind": "operator",
+      "id": "char_4132_ascln",
+      "variant": "website_char_4132_ascln_sale_21",
+      "facing": "back",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "d414c94f2fa2de1506901760ff9ccd823b864050",
+        "directory": "spine/char_4132_ascln/char_4132_ascln_sale_21/Back"
+      },
+      "skeleton": {
+        "path": "models/operator/char_4132_ascln/website_char_4132_ascln_sale_21/back/d414c94f2fa2de1506901760ff9ccd823b864050/char_4132_ascln_sale_21.skel",
+        "bytes": 285241,
+        "sha256": "2fb9bf8efc3ae06cfabd0e46122ad06376e6603d97cb46d3155f72f08c6ddbf4"
+      },
+      "atlas": {
+        "path": "models/operator/char_4132_ascln/website_char_4132_ascln_sale_21/back/d414c94f2fa2de1506901760ff9ccd823b864050/char_4132_ascln_sale_21.atlas",
+        "bytes": 8996,
+        "sha256": "6e8eb5a23e8ec10604d3cff02529cb43e53c1e01775ad757035180c7d9fd6071"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_4132_ascln/website_char_4132_ascln_sale_21/back/d414c94f2fa2de1506901760ff9ccd823b864050/char_4132_ascln_sale_21.png",
+          "bytes": 283241,
+          "sha256": "83e766edd3fc54dcd726eba390310ae4a4a7070d1f5c7ec37ba2441cfce2f9c3"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
+    },
+    "operator/char_4132_ascln/website_char_4132_ascln_sale_21/walk": {
+      "kind": "operator",
+      "id": "char_4132_ascln",
+      "variant": "website_char_4132_ascln_sale_21",
+      "facing": "walk",
+      "spineVersion": "3.8.99",
+      "source": {
+        "key": "operators",
+        "repository": "fexli/ArknightsResource",
+        "commit": "d414c94f2fa2de1506901760ff9ccd823b864050",
+        "directory": "spine/char_4132_ascln/build_char_4132_ascln_sale_21/Spine"
+      },
+      "skeleton": {
+        "path": "models/operator/char_4132_ascln/website_char_4132_ascln_sale_21/walk/d414c94f2fa2de1506901760ff9ccd823b864050/build_char_4132_ascln_sale_21.skel",
+        "bytes": 629590,
+        "sha256": "8c4d311f41dc636bc5f6a01a30c1f9f8850b8ec20c82d4ee04c697dd11f8bbf4"
+      },
+      "atlas": {
+        "path": "models/operator/char_4132_ascln/website_char_4132_ascln_sale_21/walk/d414c94f2fa2de1506901760ff9ccd823b864050/build_char_4132_ascln_sale_21.atlas",
+        "bytes": 19871,
+        "sha256": "2ea0132cd9ad51d60876ed708fbfc64b7e80582fd55afe5c8b9a14b4db7468d4"
+      },
+      "textures": [
+        {
+          "path": "models/operator/char_4132_ascln/website_char_4132_ascln_sale_21/walk/d414c94f2fa2de1506901760ff9ccd823b864050/build_char_4132_ascln_sale_21.png",
+          "bytes": 1476337,
+          "sha256": "1f3459dd29f7eba8f969778f259e56ef18da63587a90be3ec2e3efdac7012845"
+        }
+      ],
+      "premultipliedAlpha": false,
+      "animations": null
     }
   },
   "websiteSkins": {
@@ -264929,11 +265217,26 @@
       "front": "operator/char_4213_skybx/website_char_4213_skybx_epoque_62/front",
       "back": "operator/char_4213_skybx/website_char_4213_skybx_epoque_62/back",
       "walk": "operator/char_4213_skybx/website_char_4213_skybx_epoque_62/walk"
+    },
+    "char_002_amiya@sale#21": {
+      "front": "operator/char_002_amiya/website_char_002_amiya_sale_21/front",
+      "back": "operator/char_002_amiya/website_char_002_amiya_sale_21/back",
+      "walk": "operator/char_002_amiya/website_char_002_amiya_sale_21/walk"
+    },
+    "char_4133_logos@sale#21": {
+      "front": "operator/char_4133_logos/website_char_4133_logos_sale_21/front",
+      "back": "operator/char_4133_logos/website_char_4133_logos_sale_21/back",
+      "walk": "operator/char_4133_logos/website_char_4133_logos_sale_21/walk"
+    },
+    "char_4132_ascln@sale#21": {
+      "front": "operator/char_4132_ascln/website_char_4132_ascln_sale_21/front",
+      "back": "operator/char_4132_ascln/website_char_4132_ascln_sale_21/back",
+      "walk": "operator/char_4132_ascln/website_char_4132_ascln_sale_21/walk"
     }
   },
   "websiteSource": {
     "repository": "fexli/ArknightsResource",
-    "commit": "6def0f62d59cbdf42f07046cb0064d07c53be578",
+    "commit": "d414c94f2fa2de1506901760ff9ccd823b864050",
     "table": "gamedata/excel/skin_table.json",
     "pending": []
   },
