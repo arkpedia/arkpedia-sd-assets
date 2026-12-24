@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateShotEffects, validateStageEffects } from '../scripts/shot-effects.mjs';
 
-test('every shot effect matches its manifest', async () => { assert.ok(await validateShotEffects(fileURLToPath(new URL('..', import.meta.url))) >= 6900); });
+test('every shot effect matches its manifest', async () => { assert.ok(await validateShotEffects(fileURLToPath(new URL('..', import.meta.url))) >= 8800); });
 test('a changed, an unlisted and an unknown file are refused', async t => {
   const root = await mkdtemp(path.join(tmpdir(), 'shots-')), dir = path.join(root, 'effects/shots/v');
   t.after(() => rm(root, { recursive: true }));
@@ -23,6 +23,10 @@ test('a changed, an unlisted and an unknown file are refused', async t => {
   const acted = { ...manifest, acts: { char_1: { attack: { cast: [{ n: ['fly', 'fly', 'fly', 'fly'], late: 1 }] } } }, skills: { skchr_1_1: { buff: ['fly'] } } };
   await save(acted); assert.equal(await validateShotEffects(root), 1);
   await save({ ...acted, skills: { skchr_1_1: { buff: ['gone'] } } }); await assert.rejects(validateShotEffects(root), /Unknown effect of skchr_1_1/);
+  // How enemies are shown: their effects, buffs, projectiles and clip rates have to be known.
+  const kit = { buffs: ['b'], birth: 'fly', death: 0, wears: { s1: ['fly'] }, shots: { Ring: 'p' }, casts: { Cast: { begin: 'Begin', rate: { begin: .4 }, start: [{ n: 'fly' }], hit: ['fly'], main: ['fly'] } } }, kits = kit => ({ ...manifest, kits: { units: { enemy_1: kit }, buffs: { b: { show: 'fly', start: ['fly'] } } } });
+  await save(kits(kit)); assert.equal(await validateShotEffects(root), 1);
+  for (const [wrong, why] of [[{ birth: 'gone' }, /Unknown effect of enemy_1/], [{ buffs: ['c'] }, /Unknown buff/], [{ shots: { Ring: 'q' } }, /Unknown projectile/], [{ casts: { Cast: { clip: 'A', main: ['gone'] } } }, /Unknown effect of enemy_1/], [{ casts: { Cast: { clip: 'A', rate: { begin: 1 } } } }, /clip rate/]]) { await save(kits({ ...kit, ...wrong })); await assert.rejects(validateShotEffects(root), why); }
   const other = async node => save({ ...manifest, effects: { fly: await write('fly.json', JSON.stringify({ schemaVersion: 1, nodes: [node], meshes: { m: {} }, textures: { TX: picture } })) } });
   const part = { matrix: Array(12).fill(0), solid: { mesh: 'm', material: { map: 'TX', cut: { map: 'TX', amount: 0, edge: 1 } } } };
   await other({ ...part, paint: { tint: [[0, 1, 1, 1, 0], [1, 1, 1, 1, 1]] } }); assert.equal(await validateShotEffects(root), 1);

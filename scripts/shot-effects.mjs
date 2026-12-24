@@ -24,7 +24,7 @@ export async function validateShotEffects(root, folder = 'effects/shots') {
       return bytes;
     };
     for (const [unit, shots] of Object.entries(manifest.units ?? {})) for (const key of Object.values(shots)) if (!manifest.projectiles[key]) throw Error(`Unknown projectile of ${unit}: ${key}`);
-    for (const [key, { fly, hit = [], mark = [] }] of Object.entries(manifest.projectiles ?? {})) for (const name of [fly, ...hit, ...mark]) if (name && !manifest.effects[name]) throw Error(`Unknown effect of ${key}: ${name}`);
+    for (const [key, { fly, hit = [], mark = [], spent = [] }] of Object.entries(manifest.projectiles ?? {})) for (const name of [fly, ...hit, ...mark, ...spent]) if (name && !manifest.effects[name]) throw Error(`Unknown effect of ${key}: ${name}`);
     for (const [level, { map = [], screen, haze }] of Object.entries(manifest.levels ?? {})) {
       for (const [name, ...by] of [...map, ...(screen ? [[screen, 0, 0, 0]] : [])]) if (!manifest.effects[name] || by.length !== 3 || !by.every(Number.isFinite)) throw Error(`Unknown effect of ${level}: ${name}`);
       if (haze && (![haze.from, haze.way].every(v => v?.length === 3 && v.every(Number.isFinite)) || !(haze.far > 0) || haze.color?.length !== 4)) throw Error(`Invalid haze: ${level}`);
@@ -33,6 +33,18 @@ export async function validateShotEffects(root, folder = 'effects/shots') {
     const names = value => typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(names) : names(value.n);
     for (const [owner, act] of [...Object.entries(manifest.acts ?? {}).flatMap(([unit, slots]) => Object.entries(slots).map(([slot, act]) => [`${unit} ${slot}`, act])), ...Object.entries(manifest.skills ?? {})])
       for (const name of names(Object.values(act))) if (!manifest.effects[name]) throw Error(`Unknown effect of ${owner}: ${name}`);
+    // How the client shows its enemies: what each kit names has to be here.
+    const { units: kits = {}, buffs = {} } = manifest.kits ?? {}, known = (owner, value) => { for (const name of names(value)) if (!manifest.effects[name]) throw Error(`Unknown effect of ${owner}: ${name}`); };
+    for (const [name, shows] of Object.entries(buffs)) known(name, Object.values(shows));
+    for (const [unit, kit] of Object.entries(kits)) {
+      known(unit, [kit.birth || [], kit.death || [], kit.reborn ?? [], ...Object.values(kit.wears ?? {})]);
+      for (const name of kit.buffs ?? []) if (!buffs[name]) throw Error(`Unknown buff of ${unit}: ${name}`);
+      for (const key of Object.values(kit.shots ?? {})) if (!manifest.projectiles[key]) throw Error(`Unknown projectile of ${unit}: ${key}`);
+      for (const cast of Object.values(kit.casts ?? {})) {
+        known(unit, [cast.start ?? [], cast.hit ?? [], cast.main ?? [], cast.wears ?? []]);
+        for (const [slot, rate] of Object.entries(cast.rate ?? {})) if (!cast[slot] || !(rate > 0)) throw Error(`Invalid clip rate of ${unit}: ${slot}`);
+      }
+    }
     for (const [name, entry] of Object.entries(manifest.effects)) {
       const effect = JSON.parse(await checked(listed(name, entry)));
       if (effect.schemaVersion !== 1 || !effect.nodes?.length) throw Error(`Invalid shot effect: ${name}`);
